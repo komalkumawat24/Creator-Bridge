@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log In — CreatorBridge</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/js/api.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>CreatorBridge</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/pages/campaigns.html">Campaigns</a>
+        </nav>
+
+        <div id="auth-bar" class="auth-bar"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="auth-error" class="callout callout--error" role="alert" hidden style="margin-bottom: 1rem;"></div>
+
+      <div class="auth-split">
+        <section class="auth-showcase">
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Welcome back
+          </span>
+          <h1>Pick up right where your <span class="gradient-text">campaigns</span> left off.</h1>
+          <p>
+            Review incoming creator pitches, track application statuses, and keep every collaboration moving in one clean workspace.
+          </p>
+          <ul class="feature-list">
+            <li><span class="feature-check">&#10003;</span> Transparent rates &amp; deliverables upfront</li>
+            <li><span class="feature-check">&#10003;</span> Real-time status workflow with reviewer notes</li>
+            <li><span class="feature-check">&#10003;</span> Protected accounts &amp; private sessions</li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="login-heading">
+          <h2 id="login-heading" style="margin: 0 0 0.25rem; font-size: 1.45rem;">Log in to your account</h2>
+          <p class="muted" style="margin: 0 0 1.25rem;">Enter your email and password to continue.</p>
+
+          <div id="auth-feedback" class="callout" role="status" hidden style="margin-bottom: 1rem;"></div>
+
+          <form id="login-form" class="section-stack" novalidate>
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input id="login-email" class="form-control" type="email" autocomplete="email" placeholder="you@example.com" required />
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" class="form-control" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+              <span class="field-error" data-error-for="password"></span>
+            </div>
+
+            <button id="login-submit-btn" class="btn btn--primary" type="submit">Log In</button>
+          </form>
+
+          <p class="auth-footer-note">
+            New to CreatorBridge?
+            <a id="switch-to-signup" href="/pages/signup.html">Create an account</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        CreatorBridge &copy; 2026 &mdash; Direct creator &amp; brand collaborations.
+      </div>
+    </footer>
+  </body>
+</html>

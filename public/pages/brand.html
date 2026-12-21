@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brand Workspace — CreatorBridge</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/js/api.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/brand.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>CreatorBridge</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/pages/campaigns.html">Campaigns</a>
+        </nav>
+
+        <div id="auth-bar" class="auth-bar"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Brand Workspace</h1>
+        <p id="active-user-summary">Sign in with a brand account to publish campaigns and review creator applications.</p>
+      </section>
+
+      <div class="section-stack">
+        <div id="auth-error" class="callout callout--error" role="alert" hidden></div>
+
+        <div id="brand-role-notice" class="callout callout--muted" hidden>
+          Please <a href="/pages/login.html?next=%2Fpages%2Fbrand.html"><strong>log in</strong></a>
+          or <a href="/pages/signup.html?next=%2Fpages%2Fbrand.html"><strong>create a Brand account</strong></a>
+          to publish campaigns and review applications.
+        </div>
+
+        <div id="brand-workspace-content" class="section-stack" hidden>
+          <section class="card" aria-labelledby="create-campaign-heading">
+            <h2 id="create-campaign-heading">Create a New Campaign</h2>
+            <p class="muted" style="margin-top: 0;">
+              Publishing as <strong id="brand-form-owner"></strong>.
+            </p>
+
+            <div id="create-campaign-feedback" class="callout" role="status" hidden style="margin-bottom: 1rem;"></div>
+
+            <form id="create-campaign-form" class="form-grid" novalidate>
+              <div class="field field--full">
+                <label for="campaign-title">Campaign Title</label>
+                <input
+                  id="campaign-title"
+                  class="form-control"
+                  type="text"
+                  maxlength="150"
+                  placeholder="e.g. Spring Vitamin C Serum Launch"
+                  required
+                />
+                <span class="field-error" data-error-for="title"></span>
+              </div>
+
+              <div class="field">
+                <label for="campaign-platform">Platform</label>
+                <select id="campaign-platform" class="form-control" required>
+                  <option value="instagram">Instagram</option>
+                  <option value="youtube">YouTube</option>
+                  <option value="tiktok">TikTok</option>
+                  <option value="blog">Blog</option>
+                  <option value="other">Other</option>
+                </select>
+                <span class="field-error" data-error-for="platform"></span>
+              </div>
+
+              <div class="field">
+                <label for="campaign-niche">Niche</label>
+                <input
+                  id="campaign-niche"
+                  class="form-control"
+                  type="text"
+                  maxlength="60"
+                  placeholder="e.g. skincare, tech, fitness"
+                  required
+                />
+                <span class="field-error" data-error-for="niche"></span>
+              </div>
+
+              <div class="field">
+                <label for="campaign-budget">Budget (INR ₹)</label>
+                <input
+                  id="campaign-budget"
+                  class="form-control"
+                  type="number"
+                  min="1"
+                  step="0.01"
+                  placeholder="e.g. 25000"
+                  required
+                />
+                <span class="field-error" data-error-for="budget_inr"></span>
+              </div>
+
+              <div class="field">
+                <label for="campaign-deadline">Deadline (optional)</label>
+                <input id="campaign-deadline" class="form-control" type="date" />
+                <span class="field-error" data-error-for="deadline"></span>
+              </div>
+
+              <div class="field">
+                <label for="campaign-collab-type">Collaboration Type</label>
+                <select id="campaign-collab-type" class="form-control">
+                  <option value="paid" selected>Paid</option>
+                  <option value="barter">Barter (product exchange)</option>
+                  <option value="hybrid">Paid + Barter</option>
+                </select>
+                <span class="field-error" data-error-for="collab_type"></span>
+              </div>
+
+              <div class="field">
+                <label for="campaign-status">Status</label>
+                <select id="campaign-status" class="form-control">
+                  <option value="open" selected>Open (visible in marketplace)</option>
+                  <option value="draft">Draft (hidden from open feed)</option>
+                </select>
+                <span class="field-error" data-error-for="status"></span>
+              </div>
+
+              <div class="field field--full">
+                <label for="campaign-image-file">Product Image (Upload or paste URL)</label>
+                <div class="upload-box">
+                  <div class="upload-controls">
+                    <label class="btn btn--secondary btn--sm" for="campaign-image-file" style="cursor: pointer;">
+                      Upload product photo
+                    </label>
+                    <input
+                      id="campaign-image-file"
+                      class="upload-file-input"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                    />
+                    <button id="campaign-image-remove" class="btn btn--danger btn--sm" type="button" hidden>
+                      Remove photo
+                    </button>
+                    <span id="campaign-image-status" class="muted">JPG, PNG, or WebP (auto-compressed)</span>
+                  </div>
+                  <img id="campaign-image-preview" class="upload-preview" alt="Product preview" hidden />
+                  <input
+                    id="campaign-image"
+                    class="form-control"
+                    type="url"
+                    placeholder="Or paste an image URL: https://example.com/product.jpg"
+                  />
+                </div>
+                <span class="field-error" data-error-for="image_url"></span>
+              </div>
+
+              <div class="field field--full">
+                <label for="campaign-deliverables">Deliverables</label>
+                <input
+                  id="campaign-deliverables"
+                  class="form-control"
+                  type="text"
+                  maxlength="500"
+                  placeholder="e.g. 1 Instagram Reel + 2 Story frames"
+                  required
+                />
+                <span class="field-error" data-error-for="deliverables"></span>
+              </div>
+
+              <div class="field field--full">
+                <label for="campaign-description">Campaign Brief</label>
+                <textarea
+                  id="campaign-description"
+                  class="form-control"
+                  maxlength="2000"
+                  placeholder="Describe the product, key message, and ideal creator fit..."
+                  required
+                ></textarea>
+                <span class="field-error" data-error-for="description"></span>
+              </div>
+
+              <div class="field--full">
+                <button id="create-campaign-btn" class="btn btn--primary" type="submit">
+                  Publish Campaign
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card" aria-labelledby="brand-campaigns-heading">
+            <div class="status-row" style="margin-bottom: 0.85rem;">
+              <h2 id="brand-campaigns-heading" style="margin: 0;">Your Campaigns</h2>
+              <span id="brand-campaign-count" class="muted"></span>
+            </div>
+            <div id="brand-campaigns-state" class="callout callout--muted">Loading your campaigns...</div>
+            <div id="brand-campaigns-grid" class="campaign-grid"></div>
+          </section>
+
+          <section class="card" aria-labelledby="review-apps-heading">
+            <div class="status-row" style="margin-bottom: 0.85rem;">
+              <h2 id="review-apps-heading" style="margin: 0;">Applications to Review</h2>
+              <div class="action-row">
+                <label class="persona-label" for="brand-app-status-filter">Status</label>
+                <select id="brand-app-status-filter" class="persona-select">
+                  <option value="all" selected>All</option>
+                  <option value="pending">Pending</option>
+                  <option value="shortlisted">Shortlisted</option>
+                  <option value="accepted">Accepted</option>
+                  <option value="rejected">Rejected</option>
+                  <option value="withdrawn">Withdrawn</option>
+                </select>
+              </div>
+            </div>
+            <div id="brand-apps-feedback" class="callout" role="status" hidden style="margin-bottom: 0.85rem;"></div>
+            <div id="brand-apps-state" class="callout callout--muted">Loading applications...</div>
+            <div id="brand-apps-list" class="application-list"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        CreatorBridge &copy; 2026 &mdash; Direct creator &amp; brand collaborations.
+      </div>
+    </footer>
+  </body>
+</html>

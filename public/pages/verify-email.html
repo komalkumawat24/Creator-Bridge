@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify Email — CreatorBridge</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/js/api.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/verify-email.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>CreatorBridge</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/pages/campaigns.html">Campaigns</a>
+        </nav>
+
+        <div id="auth-bar" class="auth-bar"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="auth-error" class="callout callout--error" role="alert" hidden style="margin-bottom: 1rem;"></div>
+
+      <div class="auth-split">
+        <section class="auth-showcase">
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Email Verification
+          </span>
+          <h1>Confirm your <span class="gradient-text">real inbox</span> in one step.</h1>
+          <p>
+            We send a one-time 6-digit code that expires in 15 minutes. Your code is encrypted, single-use, and never stored as plain text.
+          </p>
+          <ul class="feature-list">
+            <li><span class="feature-check">&#10003;</span> Cryptographically secure 6-digit OTP</li>
+            <li><span class="feature-check">&#10003;</span> Max 5 attempts &amp; 60-second resend cooldown</li>
+            <li><span class="feature-check">&#10003;</span> Single-use token consumed on verification</li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="verify-heading">
+          <h2 id="verify-heading" style="margin: 0 0 0.25rem; font-size: 1.45rem;">Enter your 6-digit code</h2>
+          <p id="verify-subtitle" class="muted" style="margin: 0 0 1.25rem;">
+            Checking your account status...
+          </p>
+
+          <div id="verify-feedback" class="callout" role="status" hidden style="margin-bottom: 1rem;"></div>
+
+          <div id="verify-login-prompt" class="callout callout--muted" hidden>
+            Please <a href="/pages/login.html?next=%2Fpages%2Fverify-email.html"><strong>log in</strong></a>
+            to verify your email address.
+          </div>
+
+          <div id="verify-already-done" class="callout callout--success" hidden>
+            Your email is already verified!
+            <a id="verify-continue-link" href="/"><strong>Continue &rarr;</strong></a>
+          </div>
+
+          <form id="verify-form" class="section-stack" hidden novalidate>
+            <div class="field">
+              <label for="otp-code">6-Digit Verification Code</label>
+              <input
+                id="otp-code"
+                class="form-control otp-input"
+                type="text"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="6"
+                placeholder="••••••"
+                required
+              />
+            </div>
+
+            <button id="verify-submit-btn" class="btn btn--primary" type="submit">
+              Verify Email
+            </button>
+
+            <div class="status-row">
+              <button id="resend-otp-btn" class="btn btn--secondary btn--sm" type="button">
+                Resend Code
+              </button>
+              <a id="verify-skip-link" class="muted" href="/">Do this later &rarr;</a>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        CreatorBridge &copy; 2026 &mdash; Direct creator &amp; brand collaborations.
+      </div>
+    </footer>
+  </body>
+</html>

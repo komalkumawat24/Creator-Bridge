@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaign Details — CreatorBridge</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/js/api.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/campaign-detail.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>CreatorBridge</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link nav-link--active" href="/pages/campaigns.html">Campaigns</a>
+        </nav>
+
+        <div id="auth-bar" class="auth-bar"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <a class="back-link" href="/pages/campaigns.html">&larr; Back to all campaigns</a>
+      <div id="auth-error" class="callout callout--error" role="alert" hidden></div>
+
+      <div id="detail-state" class="callout callout--muted">Loading campaign details...</div>
+      <div id="detail-content" class="detail-layout" hidden></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        CreatorBridge &copy; 2026 &mdash; Direct creator &amp; brand collaborations.
+      </div>
+    </footer>
+  </body>
+</html>

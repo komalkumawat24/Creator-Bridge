@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaigns — CreatorBridge</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/js/api.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/campaigns.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>CreatorBridge</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link nav-link--active" href="/pages/campaigns.html">Campaigns</a>
+        </nav>
+
+        <div id="auth-bar" class="auth-bar"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="auth-error" class="callout callout--error" role="alert" hidden style="margin-bottom: 1rem;"></div>
+
+      <section class="hero">
+        <h1>Campaign Marketplace</h1>
+        <p id="active-user-summary">
+          Browse paid, barter, and hybrid brand briefs in INR and apply directly.
+        </p>
+      </section>
+
+      <section id="marketplace" class="marketplace-layout" aria-label="Live campaigns marketplace">
+        <aside class="filter-sidebar" aria-labelledby="filter-heading">
+          <div class="filter-sidebar__header">
+            <h2 id="filter-heading">Filters</h2>
+            <span id="campaign-count" class="badge badge--neutral">&mdash;</span>
+          </div>
+
+          <form id="campaign-filter-form" class="filter-bar">
+            <div class="field">
+              <label for="filter-search">Search</label>
+              <input
+                id="filter-search"
+                class="form-control"
+                type="search"
+                placeholder="Search title, brand, niche..."
+                maxlength="100"
+              />
+            </div>
+
+            <div class="field">
+              <label for="filter-platform">Platform</label>
+              <select id="filter-platform" class="form-control">
+                <option value="">All platforms</option>
+                <option value="instagram">Instagram</option>
+                <option value="youtube">YouTube</option>
+                <option value="tiktok">TikTok</option>
+                <option value="blog">Blog</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="filter-collab-type">Collaboration</label>
+              <select id="filter-collab-type" class="form-control">
+                <option value="">Paid &amp; Barter</option>
+                <option value="paid">Paid only</option>
+                <option value="barter">Barter only</option>
+                <option value="hybrid">Paid + Barter</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="filter-niche">Niche</label>
+              <input
+                id="filter-niche"
+                class="form-control"
+                type="text"
+                placeholder="e.g. beauty, tech, fitness"
+                maxlength="60"
+              />
+            </div>
+
+            <div class="field">
+              <label for="filter-status">Status</label>
+              <select id="filter-status" class="form-control">
+                <option value="open" selected>Open only</option>
+                <option value="all">All statuses</option>
+                <option value="closed">Closed</option>
+                <option value="draft">Draft</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="filter-sort">Sort by</label>
+              <select id="filter-sort" class="form-control">
+                <option value="newest" selected>Newest first</option>
+                <option value="budget_high">Highest budget</option>
+                <option value="budget_low">Lowest budget</option>
+                <option value="deadline">Soonest deadline</option>
+              </select>
+            </div>
+
+            <div class="filter-actions">
+              <button class="btn btn--primary" type="submit">Apply</button>
+              <button id="clear-filters-btn" class="btn btn--secondary" type="button">Reset</button>
+            </div>
+          </form>
+        </aside>
+
+        <div class="marketplace-feed">
+          <div class="feed-header">
+            <h2>Live Campaign Briefs</h2>
+            <span class="muted">Updated live</span>
+          </div>
+          <div id="campaign-state" class="callout callout--muted">Loading campaigns...</div>
+          <div id="campaign-grid" class="campaign-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        CreatorBridge &copy; 2026 &mdash; Direct creator &amp; brand collaborations.
+      </div>
+    </footer>
+  </body>
+</html>

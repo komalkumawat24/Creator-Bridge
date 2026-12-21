@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CreatorBridge — Direct Influencer Marketplace</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/js/api.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/campaigns.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>CreatorBridge</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link nav-link--active" href="/">Home</a>
+          <a class="nav-link" href="/pages/campaigns.html">Campaigns</a>
+        </nav>
+
+        <div id="auth-bar" class="auth-bar"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="auth-error" class="callout callout--error" role="alert" hidden style="margin-bottom: 1rem;"></div>
+
+      <section class="split-hero" aria-labelledby="hero-heading">
+        <div>
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Direct Brand &amp; Creator Marketplace
+          </span>
+          <h1 id="hero-heading">
+            Turn authentic <span class="gradient-text">creator stories</span> into brand growth.
+          </h1>
+          <p id="active-user-summary" class="split-hero__sub">
+            Discover paid, barter, and hybrid campaigns in INR, pitch directly to brands, and manage every collaboration in one refined workspace.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="/pages/campaigns.html">Browse campaigns &rarr;</a>
+            <a class="btn btn--secondary" href="/pages/signup.html">Create free account</a>
+          </div>
+          <div class="hero-trust">
+            <span>&#10003; Real 6-digit OTP email verification</span>
+            <span>&#10003; Zero agency middlemen</span>
+            <span>&#10003; Transparent INR (&#8377;) deals</span>
+          </div>
+        </div>
+
+        <div class="hero-collage" aria-label="Featured campaign products">
+          <div class="collage-card collage-card--tall">
+            <img src="/assets/spf-serum.jpg" alt="Minimalist SPF 50 sunscreen campaign" />
+            <span class="collage-tag">Beauty &middot; Paid + Barter</span>
+          </div>
+          <div class="collage-card collage-card--small">
+            <img src="/assets/podcast-mic.jpg" alt="Studio podcast microphone campaign" />
+            <span class="collage-tag">Tech &middot; &#8377;12,000</span>
+          </div>
+          <div class="collage-card collage-card--small">
+            <img src="/assets/vitamin-c-facewash.jpg" alt="Vitamin C face wash campaign" />
+            <span class="collage-tag">Skincare &middot; Reel</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="bento-stats" aria-label="Live marketplace metrics">
+        <div class="bento-tile bento-tile--accent">
+          <div class="bento-tile__label">Open Campaigns</div>
+          <div id="stat-campaign-count" class="bento-tile__value">&mdash;</div>
+          <div class="bento-tile__hint">Live briefs right now</div>
+        </div>
+
+        <div class="bento-tile">
+          <div class="bento-tile__label">Total Budget Pool</div>
+          <div id="stat-budget-pool" class="bento-tile__value">&mdash;</div>
+          <div class="bento-tile__hint">Across open briefs</div>
+        </div>
+
+        <div class="bento-tile">
+          <div class="bento-tile__label">Avg. Budget</div>
+          <div id="stat-avg-budget" class="bento-tile__value">&mdash;</div>
+          <div class="bento-tile__hint">Per campaign</div>
+        </div>
+
+        <div class="bento-tile">
+          <div class="bento-tile__label">Active Platforms</div>
+          <div id="stat-platforms" class="bento-tile__value">&mdash;</div>
+          <div class="bento-tile__hint">Live channels</div>
+        </div>
+      </section>
+
+      <section class="home-section" aria-labelledby="features-heading">
+        <div class="section-heading">
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Platform Features
+          </span>
+          <h2 id="features-heading">Everything brands &amp; creators need to collaborate.</h2>
+          <p>
+            Built for direct, transparent partnerships — clear deliverables, real verification, and zero guesswork from brief to approval.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <img class="feature-card__img" src="/assets/barrier-cream.jpg" alt="Paid, barter and hybrid collaborations" loading="lazy" />
+            <div class="feature-card__body">
+              <span class="badge badge--barter" style="width: fit-content;">Flexible Models</span>
+              <h3>Paid, Barter &amp; Hybrid Campaigns</h3>
+              <p>
+                Filter opportunities by compensation style — cash payouts in INR, product exchanges, or hybrid deals with transparent budgets.
+              </p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <img class="feature-card__img" src="/assets/wireless-mic.jpg" alt="Creator discovery tiers" loading="lazy" />
+            <div class="feature-card__body">
+              <span class="badge badge--tier" style="width: fit-content;">Smart Discovery</span>
+              <h3>Nano to Macro Creator Tiers</h3>
+              <p>
+                Brands browse creators by platform, niche, and automatic follower tier — Nano, Micro, Mid-Tier, or Macro — with profile photos and engagement stats.
+              </p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <img class="feature-card__img" src="/assets/hydration-mask.jpg" alt="Verified workflow and status tracking" loading="lazy" />
+            <div class="feature-card__body">
+              <span class="badge badge--paid" style="width: fit-content;">Verified &amp; Safe</span>
+              <h3>OTP Verification &amp; Live Tracking</h3>
+              <p>
+                Every account confirms a real inbox via 6-digit OTP email verification, while clear status tracking moves pitches cleanly from pending to accepted.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-section" aria-labelledby="how-heading">
+        <div class="section-heading">
+          <h2 id="how-heading">How CreatorBridge works</h2>
+          <p>Three simple steps from sign up to your next live collaboration.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">1</span>
+            <h3>Create &amp; verify your account</h3>
+            <p>Pick your role (Brand or Creator), verify your email with a real 6-digit OTP, and upload your photo in seconds.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">2</span>
+            <h3>Publish briefs or pitch directly</h3>
+            <p>Brands launch campaigns with product photos and INR budgets. Creators explore the Campaigns page and send tailored pitches.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">3</span>
+            <h3>Review &amp; track every deal</h3>
+            <p>Shortlist, accept, or reject pitches with reviewer notes while creators track status updates live in My Applications.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-banner" aria-labelledby="cta-heading">
+        <h2 id="cta-heading">Ready to launch your next collaboration?</h2>
+        <p>Join CreatorBridge for free — explore live campaigns or launch your own brand brief in under two minutes.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="/pages/campaigns.html">Explore Campaigns &rarr;</a>
+          <a class="btn btn--secondary" href="/pages/signup.html">Create free account</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        CreatorBridge &copy; 2026 &mdash; Direct creator &amp; brand collaborations.
+      </div>
+    </footer>
+  </body>
+</html>

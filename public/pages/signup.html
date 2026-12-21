@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account — CreatorBridge</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/js/api.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>CreatorBridge</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/pages/campaigns.html">Campaigns</a>
+        </nav>
+
+        <div id="auth-bar" class="auth-bar"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="auth-error" class="callout callout--error" role="alert" hidden style="margin-bottom: 1rem;"></div>
+
+      <div class="auth-split">
+        <section class="auth-showcase">
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Get started
+          </span>
+          <h1>Launch your next <span class="gradient-text">paid collab</span> in minutes.</h1>
+          <p>
+            Join as a creator to apply to curated brand briefs, or join as a brand to publish campaigns and discover standout talent.
+          </p>
+          <ul class="feature-list">
+            <li><span class="feature-check">&#10003;</span> Dedicated workspace tailored to your role</li>
+            <li><span class="feature-check">&#10003;</span> Atomic account + profile creation</li>
+            <li><span class="feature-check">&#10003;</span> Zero spam — direct brief-to-pitch workflow</li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="signup-heading">
+          <h2 id="signup-heading" style="margin: 0 0 0.25rem; font-size: 1.45rem;">Create your account</h2>
+          <p class="muted" style="margin: 0 0 1.25rem;">Choose your role to personalize your workspace.</p>
+
+          <div id="auth-feedback" class="callout" role="status" hidden style="margin-bottom: 1rem;"></div>
+
+          <form id="signup-form" class="section-stack" novalidate>
+            <div class="field">
+              <label>I am joining as a...</label>
+              <div class="role-selector">
+                <label class="role-option">
+                  <input type="radio" name="signup-role" value="creator" checked />
+                  <span>Creator</span>
+                </label>
+                <label class="role-option">
+                  <input type="radio" name="signup-role" value="brand" />
+                  <span>Brand</span>
+                </label>
+              </div>
+              <span class="field-error" data-error-for="role"></span>
+            </div>
+
+            <div class="field">
+              <label for="signup-name">Full Name</label>
+              <input id="signup-name" class="form-control" type="text" autocomplete="name" maxlength="120" placeholder="e.g. Priya Sharma" required />
+              <span class="field-error" data-error-for="display_name"></span>
+            </div>
+
+            <div class="field">
+              <label for="signup-email">Email</label>
+              <input id="signup-email" class="form-control" type="email" autocomplete="email" placeholder="you@example.com" required />
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+
+            <div class="field">
+              <label for="signup-password">Password (min 8 characters)</label>
+              <input id="signup-password" class="form-control" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required />
+              <span class="field-error" data-error-for="password"></span>
+            </div>
+
+            <div id="signup-creator-fields" class="section-stack">
+              <div class="field">
+                <label for="signup-handle">Creator Handle</label>
+                <input id="signup-handle" class="form-control" type="text" maxlength="59" placeholder="@priya.creates" required />
+                <div class="handle-meta">
+                  <span id="handle-status" class="handle-status" role="status" aria-live="polite"></span>
+                  <a id="handle-preview-link" class="handle-preview-link" target="_blank" rel="noopener noreferrer" hidden>
+                    Open on Instagram &nearr;
+                  </a>
+                </div>
+                <span class="field-error" data-error-for="handle"></span>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="signup-platform">Primary Platform</label>
+                  <select id="signup-platform" class="form-control" required>
+                    <option value="instagram">Instagram</option>
+                    <option value="youtube">YouTube</option>
+                    <option value="tiktok">TikTok</option>
+                    <option value="blog">Blog</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <span class="field-error" data-error-for="platform"></span>
+                </div>
+
+                <div class="field">
+                  <label for="signup-niche">Niche</label>
+                  <input id="signup-niche" class="form-control" type="text" maxlength="60" placeholder="e.g. tech, fitness, beauty" required />
+                  <span class="field-error" data-error-for="niche"></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="signup-brand-fields" class="section-stack" hidden>
+              <div class="field">
+                <label for="signup-company">Company / Brand Name</label>
+                <input id="signup-company" class="form-control" type="text" maxlength="120" placeholder="e.g. Nova Skin Lab" />
+                <span class="field-error" data-error-for="company_name"></span>
+              </div>
+
+              <div class="field">
+                <label for="signup-industry">Industry</label>
+                <input id="signup-industry" class="form-control" type="text" maxlength="80" placeholder="e.g. Beauty & Skincare" />
+                <span class="field-error" data-error-for="industry"></span>
+              </div>
+            </div>
+
+            <button id="signup-submit-btn" class="btn btn--primary" type="submit">Create Account</button>
+          </form>
+
+          <p class="auth-footer-note">
+            Already have an account?
+            <a id="switch-to-login" href="/pages/login.html">Log in</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        CreatorBridge &copy; 2026 &mdash; Direct creator &amp; brand collaborations.
+      </div>
+    </footer>
+  </body>
+</html>

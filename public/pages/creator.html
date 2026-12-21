@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creators — CreatorBridge</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/js/api.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/creators.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>CreatorBridge</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/pages/campaigns.html">Campaigns</a>
+        </nav>
+
+        <div id="auth-bar" class="auth-bar"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="auth-error" class="callout callout--error" role="alert" hidden></div>
+
+      <section id="creator-directory-view" class="section-stack" hidden>
+        <div class="hero" style="margin-bottom: 0;">
+          <h1>Creator Directory</h1>
+          <p id="active-user-summary">Browse creator profiles or sign in to manage your applications.</p>
+        </div>
+
+        <section id="my-applications-card" class="card" aria-labelledby="my-apps-heading" hidden>
+          <div class="status-row" style="margin-bottom: 0.75rem;">
+            <h2 id="my-apps-heading" style="margin: 0;">My Applications</h2>
+            <span id="my-apps-count" class="muted"></span>
+          </div>
+          <div id="my-apps-feedback" class="callout" role="status" hidden style="margin-bottom: 0.75rem;"></div>
+          <div id="my-apps-state" class="callout callout--muted">Loading your applications...</div>
+          <div id="my-apps-list" class="application-list"></div>
+        </section>
+
+        <section class="card" aria-labelledby="creator-filter-heading">
+          <div class="status-row" style="margin-bottom: 0.85rem;">
+            <h2 id="creator-filter-heading" style="margin: 0; font-size: 1.1rem;">Filter Creators</h2>
+            <span id="creator-count" class="muted"></span>
+          </div>
+
+          <form id="creator-filter-form" class="filter-bar">
+            <div class="field">
+              <label for="creator-filter-search">Search</label>
+              <input
+                id="creator-filter-search"
+                class="form-control"
+                type="search"
+                placeholder="Name, @handle, niche..."
+                maxlength="80"
+              />
+            </div>
+
+            <div class="field">
+              <label for="creator-filter-platform">Platform</label>
+              <select id="creator-filter-platform" class="form-control">
+                <option value="">All platforms</option>
+                <option value="instagram">Instagram</option>
+                <option value="youtube">YouTube</option>
+                <option value="tiktok">TikTok</option>
+                <option value="blog">Blog</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="creator-filter-tier">Creator Tier</label>
+              <select id="creator-filter-tier" class="form-control">
+                <option value="">All tiers</option>
+                <option value="nano">Nano (&lt; 10K)</option>
+                <option value="micro">Micro (10K – 100K)</option>
+                <option value="mid">Mid-Tier (100K – 500K)</option>
+                <option value="macro">Macro (500K+)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="creator-filter-niche">Niche</label>
+              <input
+                id="creator-filter-niche"
+                class="form-control"
+                type="text"
+                placeholder="e.g. fitness, tech, beauty"
+                maxlength="60"
+              />
+            </div>
+
+            <div class="filter-actions">
+              <button class="btn btn--primary" type="submit">Apply Filters</button>
+              <button id="creator-clear-btn" class="btn btn--secondary" type="button">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <div id="creator-list-state" class="callout callout--muted">Loading creators...</div>
+        <section id="creator-grid" class="campaign-grid" aria-label="Creator profiles"></section>
+      </section>
+
+      <section id="creator-detail-view" hidden>
+        <a class="back-link" href="/pages/creator.html">&larr; Back to all creators</a>
+        <div id="creator-detail-state" class="callout callout--muted">Loading profile...</div>
+        <div id="creator-detail-content" class="section-stack" hidden></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        CreatorBridge &copy; 2026 &mdash; Direct creator &amp; brand collaborations.
+      </div>
+    </footer>
+  </body>
+</html>
