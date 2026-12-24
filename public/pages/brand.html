@@ -39,11 +39,60 @@
       <div class="section-stack">
         <div id="auth-error" class="callout callout--error" role="alert" hidden></div>
 
-        <div id="brand-role-notice" class="callout callout--muted" hidden>
-          Please <a href="/pages/login.html?next=%2Fpages%2Fbrand.html"><strong>log in</strong></a>
-          or <a href="/pages/signup.html?next=%2Fpages%2Fbrand.html"><strong>create a Brand account</strong></a>
-          to publish campaigns and review applications.
-        </div>
+        <div id="brand-role-notice" class="callout callout--muted" hidden></div>
+
+        <section id="brand-guest-preview" class="section-stack" hidden>
+          <div class="card">
+            <h2 style="margin-bottom: 0.35rem;">Manage your campaigns in one place</h2>
+            <p class="muted" style="margin: 0 0 1.25rem; max-width: 60ch;">
+              Launch paid, barter, or hybrid briefs in INR, review incoming creator pitches, and shortlist or accept creators with reviewer notes — all without agency fees.
+            </p>
+            <div class="action-row">
+              <a class="btn btn--primary" href="/pages/signup.html?next=%2Fpages%2Fbrand.html">Create a brand account</a>
+              <a class="btn btn--secondary" href="/pages/login.html?next=%2Fpages%2Fbrand.html">Log in</a>
+              <a class="btn btn--secondary" href="/pages/creator.html">Browse creators</a>
+            </div>
+          </div>
+
+          <div class="preview-grid">
+            <article class="card">
+              <span class="badge badge--primary" style="margin-bottom: 0.6rem;">Step 1</span>
+              <h3 style="margin-bottom: 0.35rem;">Publish a clear brief</h3>
+              <p class="muted" style="margin: 0;">Set your budget in INR, deliverables, deadline, and product photo. Pause, reopen, or delete anytime.</p>
+            </article>
+            <article class="card">
+              <span class="badge badge--tier" style="margin-bottom: 0.6rem;">Step 2</span>
+              <h3 style="margin-bottom: 0.35rem;">Receive tailored pitches</h3>
+              <p class="muted" style="margin: 0;">Creators apply once per open campaign with their proposed rate and content idea.</p>
+            </article>
+            <article class="card">
+              <span class="badge badge--success" style="margin-bottom: 0.6rem;">Step 3</span>
+              <h3 style="margin-bottom: 0.35rem;">Shortlist &amp; approve</h3>
+              <p class="muted" style="margin: 0;">Filter applications by status, leave clear feedback notes, and track every decision live.</p>
+            </article>
+          </div>
+
+          <article class="card preview-sample" aria-label="Sample application review preview">
+            <div class="status-row" style="margin-bottom: 0.85rem;">
+              <h3 style="margin: 0;">Incoming Application Review</h3>
+              <span class="badge badge--demo">Sample preview</span>
+            </div>
+            <div class="application-item">
+              <div class="application-item__header">
+                <div>
+                  <h4 class="application-item__title">Summer SPF Morning Routine Launch</h4>
+                  <p class="muted" style="margin: 0.15rem 0 0;">Maya Patel (@maya.creates) &middot; 48.5K followers &middot; 4.80% eng.</p>
+                </div>
+                <span class="badge badge--warning">Shortlisted</span>
+              </div>
+              <p class="application-item__pitch">“I’ll film a crisp 30-second morning routine Reel showing texture and zero white cast outdoors.”</p>
+              <div class="campaign-card__meta">
+                <span>Proposed rate: <strong>&#8377;6,000</strong></span>
+                <span>Deliverables: <strong>1 Reel + 2 Stories</strong></span>
+              </div>
+            </div>
+          </article>
+        </section>
 
         <div id="brand-workspace-content" class="section-stack" hidden>
           <section class="card" aria-labelledby="create-campaign-heading">

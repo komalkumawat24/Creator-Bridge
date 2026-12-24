@@ -48,6 +48,12 @@
     const deadline = campaign.deadline ? escapeHtml(campaign.deadline) : "Flexible";
     const appCount = Number(campaign.application_count) || 0;
     const appLabel = appCount === 1 ? "1 application" : `${appCount} applications`;
+    const deliverables = escapeHtml(campaign.deliverables || "See brief for deliverables");
+    const trustBadge = campaign.is_demo
+      ? `<span class="badge badge--demo">Demo</span>`
+      : campaign.brand_email_verified
+        ? `<span class="verified-tick" title="Verified brand email" aria-label="Verified brand">&#10003;</span>`
+        : "";
     const safeImg = getSafeImageUrl(campaign.image_url);
     const mediaHtml = safeImg
       ? `<a class="campaign-card__media" href="/pages/campaign.html?id=${id}">
@@ -74,18 +80,31 @@
             <h3 class="campaign-card__title">
               <a href="/pages/campaign.html?id=${id}">${title}</a>
             </h3>
-            <p class="campaign-card__brand">by ${brand}</p>
+            <p class="campaign-card__brand">by ${brand} ${trustBadge}</p>
           </div>
 
-          <p class="muted" style="margin: 0;">${escapeHtml(campaign.description)}</p>
+          <p class="muted line-clamp-2" style="margin: 0;">${escapeHtml(campaign.description)}</p>
 
-          <div class="campaign-card__meta">
-            <span>Deadline: <strong>${deadline}</strong></span>
-            <span>${escapeHtml(appLabel)}</span>
+          <div class="campaign-card__specs">
+            <div class="campaign-card__spec-row">
+              <span class="spec-label">Deliverables</span>
+              <span class="spec-val line-clamp-1">${deliverables}</span>
+            </div>
+            <div class="campaign-card__spec-row">
+              <span class="spec-label">Deadline</span>
+              <span class="spec-val">${deadline}</span>
+            </div>
+            <div class="campaign-card__spec-row">
+              <span class="spec-label">Applicants</span>
+              <span class="spec-val">${escapeHtml(appLabel)}</span>
+            </div>
           </div>
 
           <div class="campaign-card__footer">
-            <span class="campaign-card__budget">${budget}</span>
+            <div>
+              <span class="campaign-card__budget">${budget}</span>
+              <span class="budget-unit">per campaign</span>
+            </div>
             <a class="btn btn--secondary btn--sm" href="/pages/campaign.html?id=${id}">
               View details
             </a>

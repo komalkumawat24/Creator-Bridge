@@ -78,6 +78,11 @@
     const bio = creator.bio ? escapeHtml(creator.bio) : "No bio added yet.";
     const location = creator.location ? escapeHtml(creator.location) : "Remote";
     const tierLabel = escapeHtml(formatTier(creator.tier));
+    const trustBadge = creator.is_demo
+      ? `<span class="badge badge--demo">Demo</span>`
+      : creator.email_verified
+        ? `<span class="verified-tick" title="Verified email" aria-label="Verified creator">&#10003;</span>`
+        : "";
 
     return `
       <article class="campaign-card">
@@ -87,6 +92,7 @@
               <span class="badge badge--primary">${escapeHtml(formatLabel(creator.platform))}</span>
               <span class="badge badge--tier">${tierLabel}</span>
               <span class="badge badge--neutral">${escapeHtml(formatLabel(creator.niche))}</span>
+              ${trustBadge}
             </div>
             <span class="muted">${location}</span>
           </div>
@@ -101,11 +107,11 @@
             </div>
           </div>
 
-          <p class="muted" style="margin: 0;">${bio}</p>
+          <p class="muted line-clamp-2" style="margin: 0;">${bio}</p>
 
           <div class="campaign-card__meta">
             <span><strong>${escapeHtml(formatFollowers(creator.follower_count))}</strong> followers</span>
-            <span><strong>${escapeHtml(formatEngagement(creator.engagement_rate))}</strong> engagement</span>
+            <span><strong>${escapeHtml(formatEngagement(creator.engagement_rate))}</strong> eng.</span>
           </div>
 
           <div class="campaign-card__footer">
@@ -433,13 +439,28 @@
       `
       : "";
 
+    const isIncomplete = !Number(creator.follower_count) || !String(creator.bio || "").trim();
+    const ownerHiddenNotice =
+      isOwner && isIncomplete
+        ? `<div class="callout callout--muted" style="margin-bottom: 1rem;">
+             Your profile is currently hidden from the public Creator Directory. Add a short <strong>bio</strong> and <strong>follower count</strong> below to appear in search results.
+           </div>`
+        : "";
+    const detailTrustBadge = creator.is_demo
+      ? `<span class="badge badge--demo">Demo profile</span>`
+      : creator.email_verified
+        ? `<span class="verified-tick" title="Verified email" aria-label="Verified creator">&#10003;</span>`
+        : "";
+
     return `
+      ${ownerHiddenNotice}
       <article class="card">
         <div class="campaign-card__top" style="margin-bottom: 0.75rem;">
           <div class="badge-group">
             <span class="badge badge--primary">${escapeHtml(formatLabel(creator.platform))}</span>
             <span class="badge badge--tier">${escapeHtml(formatTier(creator.tier))}</span>
             <span class="badge badge--neutral">${escapeHtml(formatLabel(creator.niche))}</span>
+            ${detailTrustBadge}
           </div>
           <span class="muted">${escapeHtml(creator.location || "Remote")}</span>
         </div>
@@ -463,6 +484,7 @@
           <div class="stat-box">
             <div class="stat-box__label">Engagement</div>
             <div class="stat-box__value">${escapeHtml(formatEngagement(creator.engagement_rate))}</div>
+            <div class="muted" style="font-size: 0.72rem; margin-top: 0.15rem;">Self-reported</div>
           </div>
           <div class="stat-box">
             <div class="stat-box__label">Applications</div>

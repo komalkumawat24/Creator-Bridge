@@ -351,6 +351,7 @@
 
   function syncWorkspaceWithAuth() {
     const noticeEl = document.getElementById("brand-role-notice");
+    const previewEl = document.getElementById("brand-guest-preview");
     const contentEl = document.getElementById("brand-workspace-content");
     const ownerEl = document.getElementById("brand-form-owner");
     const feedbackEl = document.getElementById("brand-apps-feedback");
@@ -359,15 +360,13 @@
     if (feedbackEl) feedbackEl.hidden = true;
 
     if (!user) {
-      noticeEl.innerHTML = `
-        Please <a href="/pages/login.html?next=%2Fpages%2Fbrand.html"><strong>log in</strong></a>
-        or <a href="/pages/signup.html?next=%2Fpages%2Fbrand.html"><strong>create a Brand account</strong></a>
-        to publish campaigns and review applications.
-      `;
-      noticeEl.hidden = false;
+      noticeEl.hidden = true;
+      if (previewEl) previewEl.hidden = false;
       contentEl.hidden = true;
       return;
     }
+
+    if (previewEl) previewEl.hidden = true;
 
     if (user.role !== "brand") {
       noticeEl.innerHTML = `

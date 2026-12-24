@@ -1013,6 +1013,8 @@ def list_campaigns():
             c.brand_profile_id,
             bp.company_name,
             bp.industry,
+            u.email_verified AS brand_email_verified,
+            (RIGHT(LOWER(u.email), 5) = '.demo') AS is_demo,
             c.title,
             c.description,
             c.platform,
@@ -1029,9 +1031,10 @@ def list_campaigns():
             COUNT(a.id)::INTEGER AS application_count
         FROM campaigns c
         JOIN brand_profiles bp ON bp.id = c.brand_profile_id
+        JOIN users u ON u.id = bp.user_id
         LEFT JOIN applications a ON a.campaign_id = c.id
         {where_sql}
-        GROUP BY c.id, bp.id
+        GROUP BY c.id, bp.id, u.id
         ORDER BY {order_sql}
     """
 
@@ -1070,6 +1073,8 @@ def get_campaign(campaign_id: int):
             bp.industry,
             bp.website_url,
             bp.description AS brand_description,
+            u.email_verified AS brand_email_verified,
+            (RIGHT(LOWER(u.email), 5) = '.demo') AS is_demo,
             c.title,
             c.description,
             c.platform,
@@ -1086,9 +1091,10 @@ def get_campaign(campaign_id: int):
             COUNT(a.id)::INTEGER AS application_count
         FROM campaigns c
         JOIN brand_profiles bp ON bp.id = c.brand_profile_id
+        JOIN users u ON u.id = bp.user_id
         LEFT JOIN applications a ON a.campaign_id = c.id
         WHERE c.id = %s
-        GROUP BY c.id, bp.id
+        GROUP BY c.id, bp.id, u.id
     """
 
     try:
@@ -1379,8 +1385,12 @@ def list_creators():
             400,
         )
 
+    include_incomplete = request.args.get("include_incomplete", "").strip() == "1"
     conditions = []
     params = []
+
+    if not include_incomplete:
+        conditions.append("cp.follower_count > 0 AND COALESCE(TRIM(cp.bio), '') <> ''")
 
     if platform:
         conditions.append("cp.platform = %s")
@@ -1413,6 +1423,8 @@ def list_creators():
             cp.id,
             cp.user_id,
             u.display_name,
+            u.email_verified,
+            (RIGHT(LOWER(u.email), 5) = '.demo') AS is_demo,
             cp.handle,
             cp.platform,
             cp.niche,
@@ -1450,6 +1462,8 @@ def get_creator(creator_id: int):
             cp.id,
             cp.user_id,
             u.display_name,
+            u.email_verified,
+            (RIGHT(LOWER(u.email), 5) = '.demo') AS is_demo,
             cp.handle,
             cp.platform,
             cp.niche,
@@ -1522,8 +1536,8 @@ def validate_creator_update(payload: dict) -> tuple[dict, dict]:
                 if isinstance(raw_rate, bool):
                     raise ValueError("bool not allowed")
                 rate = float(raw_rate)
-                if not (0 <= rate <= 100):
-                    errors["engagement_rate"] = "Engagement rate must be between 0 and 100."
+                if not (0 <= rate <= 30):
+                    errors["engagement_rate"] = "Engagement rate must be between 0 and 30% (e.g. 4.5 for 4.5%)."
                 else:
                     cleaned["engagement_rate"] = round(rate, 2)
             except (TypeError, ValueError):

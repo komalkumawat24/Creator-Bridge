@@ -150,9 +150,12 @@
     const summaryEl = document.getElementById("active-user-summary");
     if (!summaryEl) return;
 
+    if (!summaryEl.dataset.guestText) {
+      summaryEl.dataset.guestText = summaryEl.textContent.trim();
+    }
+
     if (!user) {
-      summaryEl.textContent =
-        "Browse open campaigns and creators, or sign in to post campaigns and apply.";
+      summaryEl.textContent = summaryEl.dataset.guestText;
       return;
     }
 

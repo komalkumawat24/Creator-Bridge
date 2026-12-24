@@ -100,6 +100,13 @@
           <h1 style="margin: 0 0 0.5rem;">${escapeHtml(campaign.title)}</h1>
           <p class="muted" style="margin: 0 0 1rem;">
             Posted by <strong>${escapeHtml(campaign.company_name)}</strong>
+            ${
+              campaign.is_demo
+                ? '<span class="badge badge--demo" style="margin-left: 0.35rem;">Demo listing</span>'
+                : campaign.brand_email_verified
+                  ? '<span class="verified-tick" title="Verified brand email" aria-label="Verified brand" style="margin-left: 0.25rem;">&#10003;</span>'
+                  : ""
+            }
           </p>
 
           <h2 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Campaign Brief</h2>
@@ -110,7 +117,7 @@
 
           <dl class="detail-meta-list">
             <div class="detail-meta-item">
-              <dt>Budget</dt>
+              <dt>Budget (per campaign)</dt>
               <dd>${budget}</dd>
             </div>
             <div class="detail-meta-item">
