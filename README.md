@@ -4,6 +4,8 @@ Two-sided influencer marketing marketplace connecting **brands** and **creators*
 
 **Live Demo:** https://creator-bridge-omega.vercel.app
 
+![CreatorBridge Home](.github/images/home-preview.png)
+
 ## Features
 
 - **Marketplace & Discovery:** Separate landing page (`/`) and filterable campaigns board (`/pages/campaigns.html`) with search, platform, collaboration type (Paid / Barter / Hybrid), niche, status, and sorting.
@@ -13,6 +15,10 @@ Two-sided influencer marketing marketplace connecting **brands** and **creators*
   - **Brands** browse creators by tier (Nano / Micro / Mid-Tier / Macro), publish campaigns with image uploads, manage campaign status (draft/open/closed/delete), and review incoming pitches with notes.
 - **Auth & Email Verification:** Separate login and signup flows, live handle availability check (`/api/auth/check-handle`), `scrypt` password hashing, `HttpOnly` session cookies, and 6-digit email OTP verification via Brevo (HMAC-SHA256 hashed, 15-minute expiry, 5-attempt limit, 60-second resend cooldown).
 - **Image Uploads:** Client-side `<canvas>` resize/compression to JPEG/PNG/WebP data URLs with server-side validation (SVG blocked).
+
+## Architecture
+
+![CreatorBridge System Architecture](.github/images/architecture.jpg)
 
 ## Stack
 
